@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Viewfinder Vault 2.0</title>
+  <meta name="theme-color" content="#070706" />
+  <style>
+    :root{
+      --bg:#070706; --panel:#11100e; --panel2:#171512; --text:#f4efe6; --muted:#a59d91;
+      --line:rgba(244,239,230,.10); --gold:#c9a45d; --gold2:#8d6d35; --danger:#ff6b6b;
+      --radius:26px; --shadow:0 20px 70px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;background:radial-gradient(circle at 20% 0%,rgba(201,164,93,.18),transparent 28%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",Segoe UI,sans-serif;min-height:100%}
+    body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+    .app{max-width:1040px;margin:auto;padding:28px 18px 110px}
+    header{padding:18px 4px 22px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}.top{display:flex;justify-content:space-between;gap:18px;align-items:flex-end}.title h1{font-size:clamp(42px,9vw,82px);line-height:.92;margin:14px 0 10px;letter-spacing:-.07em}.title p{margin:0;color:var(--muted);font-size:18px}.pill{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:12px 16px;color:var(--muted);font-size:13px;white-space:nowrap}
+    .dashboard{display:grid;grid-template-columns:1.4fr .8fr;gap:16px;margin-top:8px}.hero-card,.side-card,.section-card,.file-card{background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(18px)}.hero-card{padding:24px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}.hero-card h2{margin:0;font-size:28px;letter-spacing:-.04em}.hero-card p{color:var(--muted);max-width:520px;line-height:1.55}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:999px;padding:13px 18px;font-weight:800;color:#0b0907;background:var(--text);cursor:pointer;font-size:14px}.btn.secondary{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--line)}.btn.gold{background:linear-gradient(135deg,var(--gold),#f0d18a)}.side-card{padding:20px}.stat{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 0;color:var(--muted)}.stat strong{color:var(--text)}
+    .search-wrap{position:sticky;top:8px;z-index:20;margin:18px 0 16px}.search{width:100%;padding:18px 20px;border-radius:22px;border:1px solid var(--line);background:rgba(17,16,14,.92);color:var(--text);font-size:16px;outline:none;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+    .sections{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.section-card{padding:18px;min-height:138px;cursor:pointer;transition:.2s transform,.2s border}.section-card.active,.section-card:hover{transform:translateY(-3px);border-color:rgba(201,164,93,.55)}.section-card .code{font-size:13px;color:var(--gold);letter-spacing:.18em;font-weight:900}.section-card h3{font-size:24px;margin:16px 0 5px;letter-spacing:-.04em}.section-card p{margin:0;color:var(--muted);font-size:13px}.count{margin-top:18px;color:var(--text);font-weight:800}
+    .bar{display:flex;justify-content:space-between;align-items:center;margin:28px 4px 14px}.bar h2{margin:0;font-size:26px;letter-spacing:-.04em}.bar span{color:var(--muted)}.files{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.file-card{padding:18px;min-height:190px;display:flex;flex-direction:column;gap:14px}.file-icon{width:52px;height:52px;border-radius:18px;background:rgba(201,164,93,.13);display:grid;place-items:center;font-size:25px;border:1px solid rgba(201,164,93,.25)}.file-card h3{margin:0;font-size:18px;letter-spacing:-.03em}.meta{color:var(--muted);font-size:13px;line-height:1.45}.file-actions{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}.small{padding:10px 13px;font-size:12px}.empty{border:1px dashed var(--line);border-radius:var(--radius);padding:32px;text-align:center;color:var(--muted);grid-column:1/-1}
+    dialog{border:0;border-radius:30px;background:var(--panel);color:var(--text);width:min(92vw,560px);box-shadow:var(--shadow);padding:0}dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(10px)}.modal{padding:22px}.modal h2{margin:0 0 18px}.field{display:flex;flex-direction:column;gap:8px;margin:13px 0}.field label{font-size:13px;color:var(--muted)}input,select,textarea{background:#0c0b0a;color:var(--text);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:16px;outline:none}textarea{min-height:90px;resize:vertical}.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}.viewer{width:min(96vw,980px);height:min(92vh,760px)}.viewer .modal{height:100%;display:flex;flex-direction:column}.viewerTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.viewerBody{flex:1;border-radius:22px;overflow:hidden;background:#050505;border:1px solid var(--line);display:grid;place-items:center}.viewerBody iframe,.viewerBody img,.viewerBody video{width:100%;height:100%;border:0;object-fit:contain}.viewerBody .unsupported{padding:24px;text-align:center;color:var(--muted)}
+    .bottom-nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(94vw,560px);background:rgba(18,17,15,.86);border:1px solid var(--line);backdrop-filter:blur(22px);border-radius:28px;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;z-index:30}.nav{border:0;background:transparent;color:var(--muted);padding:12px 8px;border-radius:20px;font-weight:800}.nav.active{background:rgba(255,255,255,.08);color:var(--text)}
+    @media(max-width:820px){.dashboard{grid-template-columns:1fr}.sections{grid-template-columns:repeat(2,1fr)}.files{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.pill{display:none}.app{padding:22px 14px 110px}.title h1{font-size:52px}.hero-card{min-height:220px}.side-card{display:none}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="top">
+        <div class="title">
+          <div class="eyebrow">OBSCURA • THE VIEWFINDER</div>
+          <h1>Viewfinder Vault</h1>
+          <p>Your Creative Operating System</p>
+        </div>
+        <div class="pill" id="todayPill"></div>
+      </div>
+    </header>
+    <section class="dashboard">
+      <div class="hero-card">
+        <div><h2 id="greeting">Good Evening, Akshay</h2><p>Collect, present, and preserve your documents, visuals, ideas, production files, and company philosophy inside one clean archive.</p></div>
+        <div class="actions"><button class="btn gold" onclick="openAdd()">+ Add to Vault</button><button class="btn secondary" onclick="exportData()">Export Backup</button><button class="btn secondary" onclick="document.getElementById('importInput').click()">Import</button><input id="importInput" type="file" accept="application/json" hidden onchange="importData(event)"></div>
+      </div>
+      <div class="side-card"><div class="stat"><span>Total Items</span><strong id="totalCount">0</strong></div><div class="stat"><span>PDFs</span><strong id="pdfCount">0</strong></div><div class="stat"><span>Images</span><strong id="imageCount">0</strong></div><div class="stat"><span>Videos</span><strong id="videoCount">0</strong></div></div>
+    </section>
+    <div class="search-wrap"><input class="search" id="search" placeholder="Search your creative archive…" oninput="render()" /></div>
+    <section class="sections" id="sections"></section>
+    <div class="bar"><h2>Recent Files</h2><span id="filterLabel">All sections</span></div>
+    <section class="files" id="files"></section>
+  </main>
+  <nav class="bottom-nav"><button class="nav active" onclick="setSection('ALL')">Vault</button><button class="nav" onclick="setSection('NOVA')">NOVA</button><button class="nav" onclick="setSection('VEGA')">VEGA</button><button class="nav" onclick="openAdd()">Add</button></nav>
+
+  <dialog id="addDialog"><form class="modal" method="dialog" onsubmit="saveItem(event)"><h2>Add to Vault</h2><div class="field"><label>Title</label><input id="title" required placeholder="Example: Principle Handbook"></div><div class="field"><label>Section</label><select id="section"><option>NOVA</option><option>ORION</option><option>VEGA</option><option>LYRA</option><option>ARCHIVE</option></select></div><div class="field"><label>Note</label><textarea id="note" placeholder="Short explanation"></textarea></div><div class="field"><label>Attach file</label><input id="file" type="file" accept="application/pdf,image/*,video/*,.doc,.docx,.txt"></div><div class="modal-actions"><button class="btn secondary" value="cancel">Cancel</button><button class="btn gold" type="submit">Save</button></div></form></dialog>
+
+  <dialog id="viewerDialog" class="viewer"><div class="modal"><div class="viewerTop"><div><strong id="viewerTitle"></strong><div class="meta" id="viewerMeta"></div></div><div class="actions"><a id="downloadBtn" class="btn secondary small" download>Download</a><button class="btn secondary small" onclick="closeViewer()">Close</button></div></div><div class="viewerBody" id="viewerBody"></div></div></dialog>
+
+<script>
+const SECTIONS={NOVA:['Research','Ideas, references, comparisons'],ORION:['Planning','Strategy, SOPs, communication'],VEGA:['Production','Studio, operations, execution'],LYRA:['Delivery','Sales, services, client/family outputs'],ARCHIVE:['Principles','Philosophy, rules, books']};
+let active='ALL';
+let items=JSON.parse(localStorage.getItem('vv2_items')||'[]');
+if(!items.length){items=[{id:Date.now(),title:'Principle of Akshay Noushar Philosophy',section:'ARCHIVE',note:'Foundational company philosophy and leadership principles.',date:new Date().toISOString(),fileName:'Sample record',type:'note'}];save();}
+function save(){localStorage.setItem('vv2_items',JSON.stringify(items));}
+function fmt(d){return new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}function icon(t,n=''){if((t||'').includes('pdf')||n.endsWith('.pdf'))return '📄';if((t||'').startsWith('image'))return '🖼️';if((t||'').startsWith('video'))return '🎬';return '✦';}
+function setSection(s){active=s;document.querySelectorAll('.nav').forEach(b=>b.classList.remove('active'));render();}
+function renderSections(){const wrap=document.getElementById('sections');wrap.innerHTML=Object.entries(SECTIONS).map(([k,v])=>`<article class="section-card ${active===k?'active':''}" onclick="setSection('${k}')"><div class="code">${k}</div><h3>${v[0]}</h3><p>${v[1]}</p><div class="count">${items.filter(i=>i.section===k).length} Items</div></article>`).join('');}
+function render(){document.getElementById('todayPill').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'long'});let h=new Date().getHours();document.getElementById('greeting').textContent=`Good ${h<12?'Morning':h<17?'Afternoon':'Evening'}, Akshay`;renderSections();const q=document.getElementById('search').value.toLowerCase();let list=items.filter(i=>(active==='ALL'||i.section===active)&&(`${i.title} ${i.note} ${i.section} ${i.fileName||''}`).toLowerCase().includes(q)).sort((a,b)=>new Date(b.date)-new Date(a.date));document.getElementById('filterLabel').textContent=active==='ALL'?'All sections':active;document.getElementById('totalCount').textContent=items.length;document.getElementById('pdfCount').textContent=items.filter(i=>(i.type||'').includes('pdf')||(i.fileName||'').endsWith('.pdf')).length;document.getElementById('imageCount').textContent=items.filter(i=>(i.type||'').startsWith('image')).length;document.getElementById('videoCount').textContent=items.filter(i=>(i.type||'').startsWith('video')).length;document.getElementById('files').innerHTML=list.length?list.map(i=>`<article class="file-card"><div class="file-icon">${icon(i.type,i.fileName)}</div><div><h3>${i.title}</h3><div class="meta">${i.section} • ${fmt(i.date)}<br>${i.fileName||'No file attached'}</div></div><p class="meta">${i.note||''}</p><div class="file-actions">${i.data?`<button class="btn small" onclick="viewItem(${i.id})">View</button>`:''}<button class="btn secondary small" onclick="deleteItem(${i.id})">Delete</button></div></article>`).join(''):`<div class="empty">No items here yet. Add your first file to the vault.</div>`;}
+function openAdd(){document.getElementById('addDialog').showModal();}
+function saveItem(e){e.preventDefault();const f=document.getElementById('file').files[0];const makeItem=(data=null)=>{items.unshift({id:Date.now(),title:title.value.trim(),section:section.value,note:note.value.trim(),date:new Date().toISOString(),fileName:f?f.name:'',type:f?f.type:'note',data});save();e.target.closest('dialog').close();e.target.reset();render();};if(f){const r=new FileReader();r.onload=()=>makeItem(r.result);r.readAsDataURL(f);}else makeItem();}
+function viewItem(id){const i=items.find(x=>x.id===id);if(!i||!i.data)return;viewerTitle.textContent=i.title;viewerMeta.textContent=`${i.section} • ${i.fileName}`;downloadBtn.href=i.data;downloadBtn.download=i.fileName||i.title;const b=document.getElementById('viewerBody');let t=i.type||'';if(t.includes('pdf')||i.fileName.endsWith('.pdf')) b.innerHTML=`<iframe src="${i.data}#toolbar=1&navpanes=0&view=FitH"></iframe>`;else if(t.startsWith('image')) b.innerHTML=`<img src="${i.data}" alt="${i.title}">`;else if(t.startsWith('video')) b.innerHTML=`<video src="${i.data}" controls playsinline></video>`;else b.innerHTML=`<div class="unsupported"><h3>Preview not available</h3><p>Use Download to open this file.</p></div>`;viewerDialog.showModal();}
+function closeViewer(){viewerDialog.close();viewerBody.innerHTML='';}
+function deleteItem(id){if(confirm('Delete this item from the vault?')){items=items.filter(i=>i.id!==id);save();render();}}
+function exportData(){const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='viewfinder-vault-backup.json';a.click();}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{items=JSON.parse(r.result);save();render();alert('Backup imported');}catch{alert('Invalid backup file')}};r.readAsText(f);}
+render();
+</script>
+</body>
+</html>
